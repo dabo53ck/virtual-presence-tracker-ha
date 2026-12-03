@@ -17,14 +17,6 @@ from zoneinfo import ZoneInfo
 
 from freezegun.api import FrozenDateTimeFactory
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
-from pytest_homeassistant_custom_component.components.diagnostics import (
-    get_diagnostics_for_config_entry,
-)
-from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
 from custom_components.virtual_presence_tracker import windows
 from custom_components.virtual_presence_tracker.const import (
@@ -62,6 +54,12 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 
 from .conftest import PERSON_A, TRACKER_A, TRACKER_B, make_entry, make_subentry
+from .ha_testing import (
+    ClientSessionGenerator,
+    MockConfigEntry,
+    async_fire_time_changed,
+    get_diagnostics_for_config_entry,
+)
 
 TAG = "device_tracker.cleaner_tag"
 SWITCH_A = "switch.cleaner_at_home"

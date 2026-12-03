@@ -96,7 +96,7 @@ Nothing has to be installed on the other person's side.
 
 ## Requirements
 
-- Home Assistant **2026.6.0** or newer.
+- Home Assistant **2026.8.0** or newer.
 - At least one real person with a device tracker of their own.
 - For the question on the phone: the Home Assistant Companion App on the phones
   of the people who are asked, signed in with **that person's own user

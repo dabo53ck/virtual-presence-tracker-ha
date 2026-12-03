@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 import voluptuous as vol
 
 from custom_components.virtual_presence_tracker.const import (
@@ -54,6 +53,8 @@ from homeassistant.const import (
 )
 from homeassistant.core import CoreState, Event, HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType, InvalidData, section
+
+from .ha_testing import MockConfigEntry
 
 PERSON_DABO53CK = "person.dabo53ck"
 PERSON_KING53CK = "person.king53ck"

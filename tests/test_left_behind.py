@@ -18,11 +18,6 @@ from unittest.mock import patch
 
 from freezegun.api import FrozenDateTimeFactory
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-    async_mock_service,
-)
 
 from custom_components.virtual_presence_tracker.const import (
     ANSWER_NO,
@@ -112,6 +107,7 @@ from .conftest import (
     make_entry,
     make_subentry,
 )
+from .ha_testing import MockConfigEntry, async_fire_time_changed, async_mock_service
 
 TABLET = "device_tracker.xiaomi_tablet"
 TABLET_NAME = "Xiaomi Tablet"

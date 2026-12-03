@@ -6,8 +6,6 @@ tracker's form in M3g.
 
 from __future__ import annotations
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from custom_components.virtual_presence_tracker.const import (
     CONF_ANSWER_TIMEOUT,
     CONF_ASK_ON_DEPARTURE,
@@ -31,6 +29,7 @@ from .conftest import (
     make_entry,
     make_subentry,
 )
+from .ha_testing import MockConfigEntry
 
 UNIQUE_ID = f"{ENTRY_ID}_only_virtual_home"
 # The entity ID an install from before the change ended up with: the device

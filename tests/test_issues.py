@@ -5,10 +5,6 @@ from __future__ import annotations
 from collections.abc import Iterable
 
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_mock_service,
-)
 
 from custom_components.virtual_presence_tracker.const import (
     ATTR_DEVICE_TRACKERS,
@@ -57,6 +53,7 @@ from .conftest import (
     make_entry,
     make_subentry,
 )
+from .ha_testing import MockConfigEntry, async_mock_service
 
 TRACKER_A_ENTITY = "device_tracker.kid"
 TRACKER_B_ENTITY = "device_tracker.granny"

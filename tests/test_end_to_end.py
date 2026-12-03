@@ -10,8 +10,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from custom_components.virtual_presence_tracker.const import CONF_CREATE_PERSON
 from homeassistant.components.device_tracker import ATTR_SOURCE_TYPE, SourceType
 from homeassistant.components.switch import (
@@ -31,6 +29,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
 
 from .conftest import PERSON_A, PERSON_B, TRACKER_A, make_entry, make_subentry
+from .ha_testing import MockConfigEntry
 
 TRACKER_ENTITY = "device_tracker.kid"
 SWITCH = "switch.kid_at_home"

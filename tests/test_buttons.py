@@ -13,7 +13,6 @@ from itertools import count
 from typing import Any
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 import voluptuous as vol
 
 from custom_components.virtual_presence_tracker.const import (
@@ -50,6 +49,7 @@ from homeassistant.data_entry_flow import FlowResultType, InvalidData, section
 from homeassistant.helpers import entity_registry as er
 
 from .conftest import TRACKER_A, TRACKER_B, make_entry, make_subentry
+from .ha_testing import MockConfigEntry
 
 BUTTON = "event.hallway_button"
 OTHER_BUTTON = "event.hallway_remote"
