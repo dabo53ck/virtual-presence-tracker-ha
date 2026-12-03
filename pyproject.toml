@@ -33,3 +33,11 @@ asyncio_mode = "auto"
 # Lets Home Assistant set up its httpx alias before respx is imported
 # (recommended by Home Assistant's test package; harmless with the old one).
 addopts = "-q -p no:respx"
+
+[tool.coverage.run]
+source = ["custom_components/virtual_presence_tracker"]
+
+[tool.coverage.report]
+# CI fails below this floor.
+fail_under = 95
+show_missing = true

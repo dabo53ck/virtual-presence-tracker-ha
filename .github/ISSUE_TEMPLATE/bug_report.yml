@@ -1,21 +1,20 @@
 name: Bug report
 description: Something is not working as expected
-labels: ["bug"]
+labels: ["bug", "needs triage"]
 body:
   - type: dropdown
     id: area
     attributes:
       label: Which part is affected?
       options:
-        - Setup (add integration, add or edit a virtual tracker)
-        - Tracker, switch or the household sensor
-        - The prompt when the house empties
-        - The reminder for a tracker that has been on too long
-        - The notification on the phone (Companion App)
-        - Buttons and presence sources
-        - The question about a device left behind
-        - Events and actions (the automation contract)
-        - Repair issues
+        - Setup (add the integration, add or edit a tracker)
+        - Trackers (the switch, the device tracker and the household sensor)
+        - Questions (the prompt when the house empties and the reminder)
+        - Notifications (the messages on the phone, Companion App)
+        - Sources (buttons, presence sources and time windows)
+        - Left behind (the question about a device left behind)
+        - Automations (events and actions for your own automations)
+        - Repairs (messages under Settings → Repairs)
         - Documentation
         - Not sure
     validations:
@@ -49,7 +48,7 @@ body:
     id: integration_version
     attributes:
       label: Integration version
-      description: Shown in HACS, or `version` in `custom_components/virtual_presence_tracker/manifest.json`.
+      description: Shown in the Marketplace (HACS), or `version` in `custom_components/virtual_presence_tracker/manifest.json`.
     validations:
       required: true
   - type: input
@@ -61,7 +60,12 @@ body:
     id: logs
     attributes:
       label: Relevant logs
-      description: Settings → System → Logs, filtered to `virtual_presence_tracker`.
+      description: >
+        Settings → System → Logs, filtered to `virtual_presence_tracker`. For more
+        detail, enable debug logging on the integration's page, reproduce the
+        problem and disable it again; Home Assistant then offers the log as a
+        download. The log contains the entity IDs of your persons and the names of
+        their phones; replace them before you paste it.
       render: text
   - type: textarea
     id: diagnostics

@@ -1,20 +1,20 @@
 name: Feature request
 description: Suggest an idea or improvement
-labels: ["enhancement"]
+labels: ["enhancement", "needs triage"]
 body:
   - type: dropdown
     id: area
     attributes:
       label: Which part is this about?
       options:
-        - Setup (add integration, add or edit a virtual tracker)
-        - Tracker, switch or the household sensor
-        - The prompt when the house empties
-        - The reminder for a tracker that has been on too long
-        - The notification on the phone (Companion App)
-        - Buttons and presence sources
-        - The question about a device left behind
-        - Events and actions (the automation contract)
+        - Setup (add the integration, add or edit a tracker)
+        - Trackers (the switch, the device tracker and the household sensor)
+        - Questions (the prompt when the house empties and the reminder)
+        - Notifications (the messages on the phone, Companion App)
+        - Sources (buttons, presence sources and time windows)
+        - Left behind (the question about a device left behind)
+        - Automations (events and actions for your own automations)
+        - Repairs (messages under Settings → Repairs)
         - Documentation
         - Not sure
     validations:
