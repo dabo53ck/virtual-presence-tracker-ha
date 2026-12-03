@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
 from custom_components.virtual_presence_tracker.const import (
     DOMAIN,
     STORAGE_KEY_PREFIX,
@@ -23,6 +21,7 @@ from homeassistant.core import Event, HomeAssistant, State, callback
 from homeassistant.helpers import entity_registry as er
 
 from .conftest import ENTRY_ID, TRACKER_A, TRACKER_B, make_entry, make_subentry
+from .ha_testing import MockConfigEntry
 
 TRACKER_A_ENTITY = "device_tracker.kid"
 TRACKER_B_ENTITY = "device_tracker.granny"

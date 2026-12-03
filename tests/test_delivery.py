@@ -8,11 +8,6 @@ from typing import Any
 
 from freezegun.api import FrozenDateTimeFactory
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-    async_mock_service,
-)
 
 from custom_components.virtual_presence_tracker.const import (
     ATTR_USER_ID,
@@ -48,6 +43,8 @@ from homeassistant.const import (
 from homeassistant.core import Context, HomeAssistant, ServiceCall
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
+
+from .ha_testing import MockConfigEntry, async_fire_time_changed, async_mock_service
 
 ENTRY_ID = "01JVPT0000000000000000ENTRY"
 STORE_KEY = f"{STORAGE_KEY_PREFIX}.{ENTRY_ID}"

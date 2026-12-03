@@ -13,7 +13,6 @@ from itertools import count
 from typing import Any
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 import voluptuous as vol
 
 from custom_components.virtual_presence_tracker.const import (
@@ -24,6 +23,7 @@ from custom_components.virtual_presence_tracker.const import (
     CONF_BUTTON_SOURCES,
     CONF_CREATE_PERSON,
     CONF_NOTIFY_PERSONS,
+    CONF_USE_TIME_WINDOWS,
     DEFAULT_AWAY_AFTER,
     EVENT_CANCELLED,
     EVENT_REMINDER_CANCELLED,
@@ -49,6 +49,7 @@ from homeassistant.data_entry_flow import FlowResultType, InvalidData, section
 from homeassistant.helpers import entity_registry as er
 
 from .conftest import TRACKER_A, TRACKER_B, make_entry, make_subentry
+from .ha_testing import MockConfigEntry
 
 BUTTON = "event.hallway_button"
 OTHER_BUTTON = "event.hallway_remote"
@@ -683,6 +684,7 @@ async def test_removing_every_button_clears_the_types(hass: HomeAssistant) -> No
     assert dict(entry.subentries[TRACKER_A].data) == {
         CONF_NOTIFY_PERSONS: [],
         CONF_AWAY_AFTER: DEFAULT_AWAY_AFTER,
+        CONF_USE_TIME_WINDOWS: False,
     }
     assert entry.runtime_data.manager is manager
 

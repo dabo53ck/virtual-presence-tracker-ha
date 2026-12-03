@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.virtual_presence_tracker.const import (
     ATTR_REAL_PERSONS_HOME,
@@ -30,6 +29,7 @@ from .conftest import (
     make_entry,
     make_subentry,
 )
+from .ha_testing import MockConfigEntry
 
 SENSOR = "binary_sensor.only_virtual_trackers_home"
 

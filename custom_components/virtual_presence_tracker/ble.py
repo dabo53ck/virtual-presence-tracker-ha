@@ -97,7 +97,7 @@ def registry_name(registry: dr.DeviceRegistry, address: str) -> str | None:
     works on an instance without Bluetooth too. Home Assistant 2026.8 added
     `async_get_devices()`, and 2026.9 deprecated both `async_get_device()` and
     looking a device up through `devices`; the old call is only used where the
-    new one does not exist yet (our floor is 2026.6).
+    new one does not exist (kept as a fallback; our floor is 2026.8).
     """
     connections = {
         (dr.CONNECTION_BLUETOOTH, address),

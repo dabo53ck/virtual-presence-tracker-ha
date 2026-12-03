@@ -12,7 +12,6 @@ from typing import Any
 from unittest.mock import patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.virtual_presence_tracker.const import (
     ATTR_DEVICE_TRACKERS,
@@ -27,6 +26,7 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
 
 from .conftest import ENTRY_ID, PERSON_A, TRACKER_A, make_entry, make_subentry
+from .ha_testing import MockConfigEntry
 
 TRACKER_ENTITY = "device_tracker.kid"
 PERSON_KID = "person.kid"
@@ -190,7 +190,11 @@ async def test_the_person_is_created_exactly_once(hass: HomeAssistant) -> None:
     await start(hass)
     assert persons(hass) == ["person.dabo53ck", PERSON_KID]
 
-    await hass.data[PERSON_DOMAIN][1].async_delete_item("kid")
+    # Home Assistant 2026.12 keeps the person collections in a dataclass;
+    # before that they were a tuple (yaml, storage, entities).
+    person_data = hass.data[PERSON_DOMAIN]
+    storage = getattr(person_data, "storage_collection", None) or person_data[1]
+    await storage.async_delete_item("kid")
     await hass.async_block_till_done()
     assert persons(hass) == ["person.dabo53ck"]
 
