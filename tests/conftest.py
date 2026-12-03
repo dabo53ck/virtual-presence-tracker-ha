@@ -5,13 +5,14 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.virtual_presence_tracker.const import (
     CONF_PERSONS,
     DOMAIN,
     SUBENTRY_TYPE_TRACKER,
 )
+
+from .ha_testing import MockConfigEntry
 
 ENTRY_ID = "01JVPT0000000000000000ENTRY"
 TRACKER_A = "01JVPT000000000000000TRACKA"

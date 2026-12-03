@@ -30,4 +30,6 @@ known-first-party = ["homeassistant", "custom_components.virtual_presence_tracke
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
-addopts = "-q"
+# Lets Home Assistant set up its httpx alias before respx is imported
+# (recommended by Home Assistant's test package; harmless with the old one).
+addopts = "-q -p no:respx"

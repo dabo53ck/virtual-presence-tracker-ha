@@ -15,11 +15,6 @@ from typing import Any
 
 from freezegun.api import FrozenDateTimeFactory
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-    async_mock_service,
-)
 
 from custom_components.virtual_presence_tracker.const import (
     ATTR_PROMPT_OPEN,
@@ -75,6 +70,7 @@ from homeassistant.core import Event, HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from .conftest import PERSON_A, TRACKER_A, TRACKER_B, make_entry, make_subentry
+from .ha_testing import MockConfigEntry, async_fire_time_changed, async_mock_service
 
 ASK_A = "switch.kid_ask_when_empty"
 RESET_A = "switch.kid_reset_on_return"

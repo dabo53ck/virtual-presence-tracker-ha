@@ -18,14 +18,6 @@ from typing import Any
 from unittest.mock import patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_mock_service,
-)
-from pytest_homeassistant_custom_component.components.diagnostics import (
-    get_diagnostics_for_config_entry,
-)
-from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
 
 from custom_components.virtual_presence_tracker.const import (
     ATTR_DEVICE_TRACKERS,
@@ -54,6 +46,12 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
 
 from .conftest import ENTRY_ID, TRACKER_A, TRACKER_B, make_subentry
+from .ha_testing import (
+    ClientSessionGenerator,
+    MockConfigEntry,
+    async_mock_service,
+    get_diagnostics_for_config_entry,
+)
 
 MANIFEST = (
     Path(__file__).parents[1]

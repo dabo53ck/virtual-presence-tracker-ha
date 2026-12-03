@@ -4,18 +4,40 @@ on:
   push:
     branches: [main, dev]
   pull_request:
+  # Weekly run: shows when a new Home Assistant release breaks the
+  # integration even when nothing was pushed.
+  schedule:
+    - cron: "0 4 * * 1"
   workflow_dispatch:
 
 jobs:
   pytest:
-    name: pytest
+    name: pytest (${{ matrix.name }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Declared minimum (see hacs.json). Below Home Assistant 2026.11 only
+          # the discontinued community test package covers it; the lower bound
+          # stops pip from falling back to a release from 2021 that breaks.
+          - name: "HA 2026.8"
+            python: "3.14"
+            ha_constraint: "homeassistant>=2026.8.0,<2026.9.0"
+            test_package: "pytest-homeassistant-custom-component>=0.13"
+          # Latest stable, with Home Assistant's own test package. It is
+          # released together with every Home Assistant version and pins it
+          # exactly; the lower bound keeps pip away from unrelated releases
+          # from 2020.
+          - name: "HA latest"
+            python: "3.14"
+            ha_constraint: "homeassistant"
+            test_package: "pytest-homeassistant>=2026.11"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          # homeassistant 2026.9 requires Python >=3.14.2, and
-          # pytest-homeassistant-custom-component follows it.
-          python-version: "3.14"
-      - run: pip install -r requirements-test.txt
+          python-version: ${{ matrix.python }}
+      # Never install both test packages: their fixtures overlap.
+      - run: pip install "${{ matrix.ha_constraint }}" "${{ matrix.test_package }}" pytest-cov
       - run: pytest --cov=custom_components/virtual_presence_tracker --cov-report=term-missing

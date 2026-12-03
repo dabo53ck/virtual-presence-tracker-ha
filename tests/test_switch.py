@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 import voluptuous as vol
 
 from custom_components.virtual_presence_tracker.const import (
@@ -50,6 +49,7 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from .conftest import PERSON_A, TRACKER_A, TRACKER_B, make_entry, make_subentry
+from .ha_testing import MockConfigEntry
 
 SWITCH_A = "switch.kid_at_home"
 SWITCH_B = "switch.granny_at_home"

@@ -6,10 +6,6 @@ from datetime import timedelta
 from typing import Any
 
 from freezegun.api import FrozenDateTimeFactory
-from pytest_homeassistant_custom_component.common import (
-    MockConfigEntry,
-    async_fire_time_changed,
-)
 
 from custom_components.virtual_presence_tracker.const import (
     ATTR_EXPIRES_AT,
@@ -44,6 +40,8 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.util import dt as dt_util
+
+from .ha_testing import MockConfigEntry, async_fire_time_changed
 
 ENTRY_ID = "01JVPT0000000000000000ENTRY"
 STORE_KEY = f"{STORAGE_KEY_PREFIX}.{ENTRY_ID}"

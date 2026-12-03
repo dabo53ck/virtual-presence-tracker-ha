@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.virtual_presence_tracker.const import (
     CONF_PERSONS,
@@ -23,6 +22,8 @@ from homeassistant.const import (
     STATE_UNKNOWN,
 )
 from homeassistant.core import HomeAssistant
+
+from .ha_testing import MockConfigEntry
 
 ENTRY_ID = "01JVPT0000000000000000ENTRY"
 STORE_KEY = f"{STORAGE_KEY_PREFIX}.{ENTRY_ID}"
