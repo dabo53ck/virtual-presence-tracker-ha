@@ -234,7 +234,12 @@ Nothing has to be installed on the other person's side.
 Put `switch.kid_at_home`, `device_tracker.kid` and the household sensor on an
 entities card, or the switch alone on a tile card:
 
-![An entities card "At home" with a tracker's switch, its device tracker and the "Only virtual trackers home" sensor, and below it the same switch as a tile card](docs/images/dashboard.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+    <img src="docs/images/dashboard-light.png" alt="An entities card &quot;At home&quot; with a tracker's switch, its device tracker and the &quot;Only virtual trackers home&quot; sensor, and below it the same switch as a tile card" width="500">
+  </picture>
+</p>
 
 ### The "Only virtual trackers home" sensor
 
@@ -350,7 +355,12 @@ the tracker's form.
 **Configuration**, out of the way of everyday use. They can be used in
 automations like any other switch, and a change takes effect without a reload.
 
-![The Configuration section of a tracker's device page with its five switches at their defaults](docs/images/settings.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.png">
+    <img src="docs/images/settings-light.png" alt="The Configuration section of a tracker's device page with its five switches and, for a tracker with time windows, a start and an end time for each weekday" width="400">
+  </picture>
+</p>
 
 | Switch | What it does | Default for a new tracker |
 |---|---|---|
@@ -365,7 +375,12 @@ automations like any other switch, and a change takes effect without a reload.
 **Edit virtual tracker** on the integration's page. Saving a change of these
 values also takes effect without a reload.
 
-![The tracker's form: name, who is asked, the collapsed sections Questions and Reminder, and the expanded Sources section with a button, a presence source, a Bluetooth device and Away after](docs/images/form.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/form-dark.png">
+    <img src="docs/images/form-light.png" alt="The tracker's form: name, who is asked, the collapsed sections Questions and Reminder, and the expanded Sources section with a presence source, Bluetooth devices, Away after and Use time windows" width="450">
+  </picture>
+</p>
 
 | Section | Field | What it does | Default for a new tracker |
 |---|---|---|---|
