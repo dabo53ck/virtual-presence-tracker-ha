@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  pytest:
+  tests:
     name: pytest (${{ matrix.name }})
     runs-on: ubuntu-latest
     strategy:
@@ -41,3 +41,13 @@ jobs:
       # Never install both test packages: their fixtures overlap.
       - run: pip install "${{ matrix.ha_constraint }}" "${{ matrix.test_package }}" pytest-cov
       - run: pytest --cov=custom_components/virtual_presence_tracker --cov-report=term-missing
+
+  # The single check that branch protection requires: green only when every
+  # Home Assistant version above passed, so the matrix can change freely.
+  pytest:
+    name: pytest
+    needs: tests
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.tests.result }}" = success
