@@ -1,7 +1,37 @@
 # Contributing
 
-Bug reports and questions go to the
-[GitHub issues](https://github.com/dabo53ck/virtual-presence-tracker-ha/issues).
+Bug reports, ideas, translations and pull requests are welcome.
+
+## Reporting a problem
+
+Use the [issue forms](https://github.com/dabo53ck/virtual-presence-tracker-ha/issues/new/choose).
+Diagnostics and a debug log help most (see
+[Troubleshooting](README.md#troubleshooting)).
+
+For questions about how to use it, use
+[Discussions](https://github.com/dabo53ck/virtual-presence-tracker-ha/discussions).
+
+## Making a change
+
+1. Fork the repository and branch from `main` (`fix/…`, `feat/…`, `docs/…`).
+2. Write a test for the behaviour first.
+3. Keep the checks green:
+
+   ```bash
+   ruff check . && ruff format --check . && pytest
+   ```
+
+   CI runs them on every pull request, against the oldest supported and the
+   latest Home Assistant, plus hassfest and the Marketplace (HACS) validation.
+   To run the tests yourself, use Python 3.14 and install the test tools with
+   `pip install -r requirements-test.txt`.
+
+4. Add a line to the `Unreleased` part of [CHANGELOG.md](CHANGELOG.md).
+5. Open a pull request against `main`. Commit messages are one plain English
+   sentence in the imperative, for example `Fix duplicate devices after a restart`.
+
+Home Assistant does not run on native Windows; run the tests on Linux, macOS,
+WSL or in a container.
 
 ## Adding a translation
 
@@ -28,11 +58,8 @@ English lives in two files, `strings.json` and `translations/en.json`, and they
 must stay **byte-identical**; a test checks this. Change an English string in
 both files at once. A translation never touches either of them.
 
-## Checks
+## Events and actions are a public API
 
-`ruff check .`, `ruff format --check .` and `pytest` have to pass. CI runs
-them, plus hassfest and the HACS validation, on every pull request.
-
-To run the tests yourself, use Python 3.14, install the test tools with
-`pip install -r requirements-test.txt` and run `pytest`. CI on Linux is the
-result that counts.
+Automations and blueprints rely on the event types, event data keys, actions
+and switch attributes listed in [docs/automations.md](docs/automations.md).
+They may grow, but nothing in them is ever renamed or removed.

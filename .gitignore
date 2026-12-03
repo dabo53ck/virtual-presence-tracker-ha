@@ -1,16 +1,28 @@
-# AI-assistant working notes; not part of the published integration
-/CLAUDE.md
-docs/DESIGN.md
-
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 venv/
 .pytest_cache/
-.ruff_cache/
 .mypy_cache/
+.ruff_cache/
 .coverage
 coverage.xml
 htmlcov/
-*.egg-info/
+
+# Local Home Assistant config for check_config (blueprints, see docs/testing.md)
+/ha/
+
+# Editors and OS
+.idea/
+.vscode/
 .DS_Store
+
+# Local working notes, never committed
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Local design notes, never published
+docs/DESIGN.md

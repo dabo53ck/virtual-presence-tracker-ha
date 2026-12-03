@@ -1,18 +1,20 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="custom_components/virtual_presence_tracker/brand/dark_logo@2x.png">
+    <img src="custom_components/virtual_presence_tracker/brand/logo@2x.png" alt="Virtual Presence Tracker" height="96">
+  </picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="custom_components/virtual_presence_tracker/brand/dark_logo@2x.png">
-  <img src="custom_components/virtual_presence_tracker/brand/logo@2x.png" alt="Virtual Presence Tracker" width="640">
-</picture>
+# Virtual Presence Tracker
 
-**Somebody is at home but Home Assistant thinks the house is empty? Tell it. For a
-child without a phone, grandparents, a babysitter, or any guest.**
+[![Release](https://img.shields.io/github/v/release/dabo53ck/virtual-presence-tracker-ha?label=release)](https://github.com/dabo53ck/virtual-presence-tracker-ha/releases)
+[![Marketplace (HACS)](https://img.shields.io/badge/Marketplace%20%28HACS%29-Catalog-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
+[![Validate](https://github.com/dabo53ck/virtual-presence-tracker-ha/actions/workflows/validate.yml/badge.svg)](https://github.com/dabo53ck/virtual-presence-tracker-ha/actions/workflows/validate.yml)
+[![Tests](https://github.com/dabo53ck/virtual-presence-tracker-ha/actions/workflows/tests.yml/badge.svg)](https://github.com/dabo53ck/virtual-presence-tracker-ha/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[![Release][release-badge]][release-url] &nbsp; [![HACS][hacs-badge]][hacs-url] &nbsp; [![Validate][validate-badge]][validate-url] &nbsp; [![Tests][tests-badge]][tests-url]
-
-[How it works](#how-it-works) · [Who it is for](#who-it-is-for) · [What it does not do](#what-it-does-not-do) · [Requirements](#requirements) · [Installation](#installation) · [Setup](#setup) · [Everyday use](#everyday-use) · [Questions on the phone](#the-questions-on-the-phone) · [Settings](#settings) · [Buttons and sources](#optional-buttons-and-presence-sources) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Help](#help-translations-and-license)
-
-</div>
+Somebody is at home but Home Assistant thinks the house is empty? Tell it. For a
+child without a phone, grandparents, a babysitter, or any guest.
 
 A Home Assistant custom integration for people who are at home without a
 tracked phone. For each of them you create a **virtual tracker**, and you set
@@ -27,72 +29,19 @@ are at home.
 > This integration was written with [Claude](https://claude.ai) (AI-assisted)
 > and is reviewed and tested by the maintainer on a live Home Assistant instance.
 
-## How it works
+## Features
 
-Home Assistant decides who is at home from your **real persons**: the people it
-already locates with a device tracker of their own, usually a phone. When the
-last of them leaves, the house counts as empty.
-
-A virtual tracker is a switch: on means "Kid is at home". While it is on, it
-behaves like a device tracker: `person.kid` is `home`, `zone.home` counts them,
-and your "nobody home" routines stay quiet. It can be switched in several ways,
-and they can be combined:
-
-- **By hand or by an automation**: from a dashboard, an NFC tag or a wall
-  switch. See [Use the switch](#5-use-the-switch).
-- **By answering your phone**: when the last real person leaves, your phone
-  asks "Is Kid home alone?", and **Yes** switches the tracker on. See
-  [The prompt](#the-prompt).
-- **By a button** you already have in Home Assistant, for example a Shelly BLU
-  button: one press for home, a long press for away. See [Buttons](#buttons).
-- **By a presence source** you already have in Home Assistant (optional):
-  - a **Wi-Fi device** that goes with the person, such as a smartwatch that is
-    always on their wrist, through the device tracker of your router's
-    integration;
-  - a **Bluetooth tag**, such as a key finder in the school bag, picked
-    directly from the Bluetooth devices Home Assistant receives;
-  - any other device tracker or binary sensor.
-
-  The tracker goes on when a source changes to present and off once all of
-  them have been away for a while. Pick sources that leave the house with the
-  person; see [Presence sources](#presence-sources).
-
-Three things look after a tracker that is on:
-
-- When the first real person comes back to the empty house, it switches itself
-  off if **Reset on return** is on (the default) and it has no presence
-  sources. See [Rules at a glance](#rules-at-a-glance).
-- If it stays on for a long time (24 hours by default), you get a reminder
-  asking whether Kid is still home. See [The reminder](#the-reminder).
-- If a presence source keeps it on after everybody has left, you can be asked
-  whether Kid is really home (off by default). See
-  [A device left behind](#a-device-left-behind).
-
-## Who it is for
-
-A tracker has a free-form name and no built-in role. Create one per person, or
-one shared tracker for a group ("Guests").
-
-| Somebody who… | A setup that fits |
-|---|---|
-| **A child** with no phone, home alone after school | The defaults. Your phone asks when the last of you leaves; the tracker switches off when the first of you is back. A switch on an NFC tag by the door works too. |
-| **A babysitter** for an evening | Switch the tracker on before you go, or answer **Yes** when your phone asks. It switches off when you are back; if the sitter leaves earlier, switch it off yourself. |
-| **Grandparents** or **guests** for several days | Turn **Reset on return** off, so the tracker stays on when you come home during the visit. In the tracker's form, set **Remind after** to about the length of the stay (48 hours, say), so you are asked instead of finding out a week later. |
-| **A carer, a cleaner, a house sitter** | Keep **Ask when empty** on: whenever the last of you leaves, you are asked whether they are still in the house. |
-
-Nothing has to be installed on the other person's side.
-
-## What it does not do
-
-- It delivers the questions only to the Home Assistant Companion App. Any other
-  channel is an automation of your own; see
-  [docs/AUTOMATIONS.md](docs/AUTOMATIONS.md).
-- It does not switch a tracker off because nobody answered, with one
-  exception you have to turn on yourself:
-  [A device left behind](#a-device-left-behind). The reminder only asks;
-  switching off stays your decision.
-- It detects nothing by itself. A tracker only knows what you, an automation or
-  a source you linked to it tells it.
+- **A switch per person:** on means "at home", and the person counts as home
+  for everything in Home Assistant.
+- **A question on your phone:** when the last of you leaves, you are asked
+  whether somebody is still at home.
+- **Reset and reminder:** the tracker switches itself off when the first of you
+  comes back, and asks after a while whether the person is still there.
+- **Buttons and presence sources (optional):** a button, a Wi-Fi device or a
+  Bluetooth tag you already have can switch the tracker, with time windows for
+  somebody who only comes at set times.
+- **Events and actions** for your own automations, and a sensor for "only
+  virtual trackers are home".
 
 ## Requirements
 
@@ -111,12 +60,17 @@ on a tablet.
 
 ## Installation
 
-### HACS (recommended)
+### Marketplace (HACS), recommended
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=dabo53ck&repository=virtual-presence-tracker-ha&category=integration)
+[![Open in the Marketplace (HACS)](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=dabo53ck&repository=virtual-presence-tracker-ha&category=integration)
 
-1. Click the button above, or search for **Virtual Presence Tracker** in HACS.
-2. Download it and restart Home Assistant.
+1. Open the link above, or go to **Settings → Marketplace** and search for
+   **Virtual Presence Tracker**.
+2. Select **Install**. If Home Assistant asks for a restart, restart it, then
+   continue with [Setup](#setup).
+
+On Home Assistant before 2026.11, the link opens the older Marketplace (HACS)
+from the sidebar: select **Download**, then restart Home Assistant.
 
 ### Manual
 
@@ -220,12 +174,67 @@ Put the switch on a dashboard (see [Everyday use](#everyday-use)), on an NFC
 tag at the front door or on a wall button, or let an automation flip it. It
 keeps its state over a restart of Home Assistant.
 
+## How it works
+
+Home Assistant decides who is at home from your **real persons**: the people it
+already locates with a device tracker of their own, usually a phone. When the
+last of them leaves, the house counts as empty.
+
+A virtual tracker is a switch: on means "Kid is at home". While it is on, it
+behaves like a device tracker: `person.kid` is `home`, `zone.home` counts them,
+and your "nobody home" routines stay quiet. It can be switched in several ways,
+and they can be combined:
+
+- **By hand or by an automation**: from a dashboard, an NFC tag or a wall
+  switch. See [Use the switch](#5-use-the-switch).
+- **By answering your phone**: when the last real person leaves, your phone
+  asks "Is Kid home alone?", and **Yes** switches the tracker on. See
+  [The prompt](#the-prompt).
+- **By a button** you already have in Home Assistant, for example a Shelly BLU
+  button: one press for home, a long press for away. See [Buttons](#buttons).
+- **By a presence source** you already have in Home Assistant (optional):
+  - a **Wi-Fi device** that goes with the person, such as a smartwatch that is
+    always on their wrist, through the device tracker of your router's
+    integration;
+  - a **Bluetooth tag**, such as a key finder in the school bag, picked
+    directly from the Bluetooth devices Home Assistant receives;
+  - any other device tracker or binary sensor.
+
+  The tracker goes on when a source changes to present and off once all of
+  them have been away for a while. Pick sources that leave the house with the
+  person; see [Presence sources](#presence-sources).
+
+Three things look after a tracker that is on:
+
+- When the first real person comes back to the empty house, it switches itself
+  off if **Reset on return** is on (the default) and it has no presence
+  sources. See [Rules at a glance](#rules-at-a-glance).
+- If it stays on for a long time (24 hours by default), you get a reminder
+  asking whether Kid is still home. See [The reminder](#the-reminder).
+- If a presence source keeps it on after everybody has left, you can be asked
+  whether Kid is really home (off by default). See
+  [A device left behind](#a-device-left-behind).
+
+## Who it is for
+
+A tracker has a free-form name and no built-in role. Create one per person, or
+one shared tracker for a group ("Guests").
+
+| Somebody who… | A setup that fits |
+|---|---|
+| **A child** with no phone, home alone after school | The defaults. Your phone asks when the last of you leaves; the tracker switches off when the first of you is back. A switch on an NFC tag by the door works too. |
+| **A babysitter** for an evening | Switch the tracker on before you go, or answer **Yes** when your phone asks. It switches off when you are back; if the sitter leaves earlier, switch it off yourself. |
+| **Grandparents** or **guests** for several days | Turn **Reset on return** off, so the tracker stays on when you come home during the visit. In the tracker's form, set **Remind after** to about the length of the stay (48 hours, say), so you are asked instead of finding out a week later. |
+| **A carer, a cleaner, a house sitter** | Keep **Ask when empty** on: whenever the last of you leaves, you are asked whether they are still in the house. |
+
+Nothing has to be installed on the other person's side.
+
 ## Everyday use
 
 Put `switch.kid_at_home`, `device_tracker.kid` and the household sensor on an
 entities card, or the switch alone on a tile card:
 
-![An entities card "At home" with a tracker's switch, its device tracker and the "Only virtual trackers home" sensor, and below it the same switch as a tile card](images/dashboard.png)
+![An entities card "At home" with a tracker's switch, its device tracker and the "Only virtual trackers home" sensor, and below it the same switch as a tile card](docs/images/dashboard.png)
 
 ### The "Only virtual trackers home" sensor
 
@@ -262,7 +271,7 @@ sources, the question about [a device left behind](#a-device-left-behind).
 When the last real person leaves and a tracker is off, the people under **Who is
 asked?** get a question on their phones:
 
-![A prompt on an iPhone lock screen: "Is Noah home alone? Nobody else is home. Answer within 10 minutes.", with the integration's icon and the buttons "Yes, home alone" and "No"](images/notification.png)
+![A prompt on an iPhone lock screen: "Is Noah home alone? Nobody else is home. Answer within 10 minutes.", with the integration's icon and the buttons "Yes, home alone" and "No"](docs/images/notification.png)
 
 **Yes** switches the tracker on. **No** or no answer changes nothing: the house
 keeps counting as empty. There is never a default answer. The first answer
@@ -327,7 +336,7 @@ default.
 Every question is announced by the tracker's event entity and can be
 answered with an action, so a speaker, Telegram or a dashboard button can carry
 the question instead of the phone, or alongside it. See
-[docs/AUTOMATIONS.md](docs/AUTOMATIONS.md).
+[docs/automations.md](docs/automations.md).
 
 ## Settings
 
@@ -341,7 +350,7 @@ the tracker's form.
 **Configuration**, out of the way of everyday use. They can be used in
 automations like any other switch, and a change takes effect without a reload.
 
-![The Configuration section of a tracker's device page with its five switches at their defaults](images/settings.png)
+![The Configuration section of a tracker's device page with its five switches at their defaults](docs/images/settings.png)
 
 | Switch | What it does | Default for a new tracker |
 |---|---|---|
@@ -356,7 +365,7 @@ automations like any other switch, and a change takes effect without a reload.
 **Edit virtual tracker** on the integration's page. Saving a change of these
 values also takes effect without a reload.
 
-![The tracker's form: name, who is asked, the collapsed sections Questions and Reminder, and the expanded Sources section with a button, a presence source, a Bluetooth device and Away after](images/form.png)
+![The tracker's form: name, who is asked, the collapsed sections Questions and Reminder, and the expanded Sources section with a button, a presence source, a Bluetooth device and Away after](docs/images/form.png)
 
 | Section | Field | What it does | Default for a new tracker |
 |---|---|---|---|
@@ -383,7 +392,7 @@ values also takes effect without a reload.
   **Ask when empty** off withdraws a waiting or open prompt, from the phones as
   well (not one you opened with **Open prompt**).
 - The prompt does not hold back your own "nobody home" automations; see
-  [How the timing works](docs/AUTOMATIONS.md#how-the-timing-works).
+  [How the timing works](docs/automations.md#how-the-timing-works).
 
 ## Optional: buttons and presence sources
 
@@ -402,7 +411,7 @@ mean away; for a button that offers `press` it suggests `press` for home
 and, if the button offers it, `long_press` for away. Every other event type
 is ignored and stays free for your own automations.
 
-![The Button events step: press ticked under "Means home (switch on)", long_press ticked under "Means away (switch off)", every other event type unticked](images/button-events.png)
+![The Button events step: press ticked under "Means home (switch on)", long_press ticked under "Means away (switch off)", every other event type unticked](docs/images/button-events.png)
 
 ### Presence sources
 
@@ -437,8 +446,8 @@ on instead of asking, also with **Ask when empty** off, but not while its
 sources are being ignored after [a device left behind](#a-device-left-behind).
 
 Timing and polling are in
-[docs/AUTOMATIONS.md](docs/AUTOMATIONS.md#buttons-and-presence-sources), what
-a restart does in [After a restart](docs/AUTOMATIONS.md#after-a-restart).
+[docs/automations.md](docs/automations.md#buttons-and-presence-sources), what
+a restart does in [After a restart](docs/automations.md#after-a-restart).
 
 ### A device left behind
 
@@ -449,15 +458,15 @@ after** minutes after the last real person left, if a source still reports
 present then. With **Override Do Not Disturb for a device left behind** on, it
 comes as a critical alert:
 
-![A critical alert on an iPhone lock screen: "Device left behind? Nobody else is home, but Noah's smartwatch is. Is Noah home? If you answer No, or nobody answers within 10 minutes, Noah is switched off and the device is ignored until it has been away for 10 minutes.", with the buttons "Yes, home" and "No, switch off"](images/left-behind.png)
+![A critical alert on an iPhone lock screen: "Device left behind? Nobody else is home, but Noah's smartwatch is. Is Noah home? If you answer No, or nobody answers within 10 minutes, Noah is switched off and the device is ignored until it has been away for 10 minutes.", with the buttons "Yes, home" and "No, switch off"](docs/images/left-behind.png)
 
 **Yes, home** changes nothing. **No, switch off** and **no answer** both switch
 the tracker off, the one exception to "no answer changes nothing"; the device is
 then ignored until it has been away for **Away after**. The switch and buttons
-always work. More in docs/AUTOMATIONS.md:
-[timing](docs/AUTOMATIONS.md#when-the-question-about-a-device-left-behind-comes),
-[the lock and the actions](docs/AUTOMATIONS.md#the-device-left-behind-actions)
-and [restarts](docs/AUTOMATIONS.md#after-a-restart).
+always work. More in docs/automations.md:
+[timing](docs/automations.md#when-the-question-about-a-device-left-behind-comes),
+[the lock and the actions](docs/automations.md#the-device-left-behind-actions)
+and [restarts](docs/automations.md#after-a-restart).
 
 ### Time windows
 
@@ -495,20 +504,6 @@ about a device left behind** is on, the question comes at 12:10 with **Away
 after** at 10 minutes; for the rest of the week the tag cannot switch the
 tracker on.
 
-## Troubleshooting
-
-The integration reports what it cannot fix by itself under **Settings → System →
-Repairs**. Every issue disappears on its own once its cause is gone.
-
-| Repair issue | Cause and fix |
-|---|---|
-| **No virtual tracker has been added yet** | Add one with **Add virtual tracker**. |
-| **The virtual tracker … is not assigned to a person** | No person has its device tracker; pick it for one in **Settings → People**. |
-| **The real person … has a virtual tracker attached** | Remove the tracker from that person, or the person from the real persons. |
-| **… has no phone to be asked on** | Sign in to the Companion App with their own user, or remove them from **Who is asked?**. |
-| **The real person … no longer exists** | Pick your real persons again with **Reconfigure**. |
-| **The virtual tracker … follows sources that no longer exist** | A button or presence source was deleted or renamed; remove or replace it with **Edit virtual tracker**. |
-
 ## FAQ
 
 **Does the other person have to install anything?**
@@ -530,22 +525,57 @@ tracker. The name itself does change, including the `tracker` field of the event
 and the `virtual_trackers_home` attribute, so anything that compares the name has
 to be adjusted.
 
-## Help, translations and license
+## Troubleshooting
 
-Questions and bug reports:
-[GitHub issues](https://github.com/dabo53ck/virtual-presence-tracker-ha/issues).
-For a bug, attach the diagnostics: **Settings → Devices & services → Virtual
-Presence Tracker**, three-dot menu, **Download diagnostics**. Names, devices and
-addresses in it are replaced by labels such as `tracker_1`.
+The integration reports what it cannot fix by itself under **Settings → System →
+Repairs**. Every issue disappears on its own once its cause is gone.
+
+| Repair issue | Cause and fix |
+|---|---|
+| **No virtual tracker has been added yet** | Add one with **Add virtual tracker**. |
+| **The virtual tracker … is not assigned to a person** | No person has its device tracker; pick it for one in **Settings → People**. |
+| **The real person … has a virtual tracker attached** | Remove the tracker from that person, or the person from the real persons. |
+| **… has no phone to be asked on** | Sign in to the Companion App with their own user, or remove them from **Who is asked?**. |
+| **The real person … no longer exists** | Pick your real persons again with **Reconfigure**. |
+| **The virtual tracker … follows sources that no longer exist** | A button or presence source was deleted or renamed; remove or replace it with **Edit virtual tracker**. |
+
+- **Diagnostics:** **Settings → Devices & services → Virtual Presence
+  Tracker**, three-dot menu, **Download diagnostics**. Names, devices and
+  addresses in it are replaced by labels such as `tracker_1`.
+- **Debug logging:** enable it on the integration's page, or add
+  `custom_components.virtual_presence_tracker: debug` under `logger:` →
+  `logs:` in `configuration.yaml`. The log shows when a question is sent,
+  answered or withdrawn; it contains the entity IDs of your persons and the
+  names of their phones.
+- **Questions and bug reports:** use
+  [Discussions](https://github.com/dabo53ck/virtual-presence-tracker-ha/discussions) for
+  questions and the
+  [issue forms](https://github.com/dabo53ck/virtual-presence-tracker-ha/issues/new/choose)
+  for bugs; attach the diagnostics to a bug report.
+
+## Known limitations
+
+- It delivers the questions only to the Home Assistant Companion App. Any other
+  channel is an automation of your own; see
+  [docs/automations.md](docs/automations.md).
+- It does not switch a tracker off because nobody answered, with one
+  exception you have to turn on yourself:
+  [A device left behind](#a-device-left-behind). The reminder only asks;
+  switching off stays your decision.
+- It detects nothing by itself. A tracker only knows what you, an automation or
+  a source you linked to it tells it.
+
+## Removal
+
+1. **Settings → Devices & services → Virtual Presence Tracker** → three-dot
+   menu → **Delete**. This removes every tracker and its entities.
+2. The persons the integration created stay: delete the ones you no longer
+   need under **Settings → People**.
+3. Optional: **Settings → Marketplace** → **Virtual Presence Tracker** →
+   three-dot menu → **Uninstall**, then restart Home Assistant.
+
+## License
+
+[MIT](LICENSE)
+
 To add a language, see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-License: [MIT](LICENSE)
-
-[release-badge]: https://img.shields.io/github/v/release/dabo53ck/virtual-presence-tracker-ha?label=release
-[release-url]: https://github.com/dabo53ck/virtual-presence-tracker-ha/releases
-[hacs-badge]: https://img.shields.io/badge/HACS-Default-41BDF5.svg
-[hacs-url]: https://github.com/hacs/integration
-[validate-badge]: https://github.com/dabo53ck/virtual-presence-tracker-ha/actions/workflows/validate.yml/badge.svg
-[validate-url]: https://github.com/dabo53ck/virtual-presence-tracker-ha/actions/workflows/validate.yml
-[tests-badge]: https://github.com/dabo53ck/virtual-presence-tracker-ha/actions/workflows/tests.yml/badge.svg
-[tests-url]: https://github.com/dabo53ck/virtual-presence-tracker-ha/actions/workflows/tests.yml

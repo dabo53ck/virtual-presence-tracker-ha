@@ -5,7 +5,7 @@ on:
     branches: [main, dev]
   pull_request:
   # Weekly run: shows when a new Home Assistant release breaks the
-  # integration even when nothing was pushed.
+  # integration even when nothing was pushed (validate.yml does the same).
   schedule:
     - cron: "0 4 * * 1"
   workflow_dispatch:
@@ -40,7 +40,8 @@ jobs:
           python-version: ${{ matrix.python }}
       # Never install both test packages: their fixtures overlap.
       - run: pip install "${{ matrix.ha_constraint }}" "${{ matrix.test_package }}" pytest-cov
-      - run: pytest --cov=custom_components/virtual_presence_tracker --cov-report=term-missing
+      # Fails below the coverage floor in pyproject.toml (fail_under).
+      - run: pytest --cov --cov-report=term-missing
 
   # The single check that branch protection requires: green only when every
   # Home Assistant version above passed, so the matrix can change freely.

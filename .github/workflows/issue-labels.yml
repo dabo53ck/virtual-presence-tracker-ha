@@ -1,0 +1,117 @@
+# Sets issue labels and the issue type automatically. The same file is used
+# in every repository.
+# - Area label from the "Which part ..." dropdown of the issue forms:
+#   "Setup (add, ...)" becomes "area: setup", "Documentation" becomes
+#   "documentation", "Not sure" sets nothing. An edited answer replaces the
+#   old area label.
+# - "needs triage" on new issues that lack it (issues not opened through a
+#   form), except for issues opened by the repository owner.
+# - Issue type from the type label: bug -> Bug, enhancement -> Feature,
+#   documentation or question -> Task.
+# - When the reporter answers an issue labelled "needs more info", that label
+#   is swapped for "needs triage", so the issue shows up for review again.
+# Type labels (bug, enhancement) and "needs triage" also come from the forms.
+name: Issue labels
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+  issue_comment:
+    types: [created]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set area label, triage label and issue type
+        uses: actions/github-script@v9
+        with:
+          # The issue text is only read here, never put into a shell command.
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.issue.number;
+            const action = context.payload.action;
+            // Read the issue again: the event may not list labels set by the form.
+            const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number });
+            const labels = issue.labels.map((label) => (typeof label === "string" ? label : label.name));
+
+            const exists = async (name) => {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name });
+                return true;
+              } catch (error) {
+                if (error.status === 404) {
+                  core.warning(`Label "${name}" does not exist yet.`);
+                  return false;
+                }
+                throw error;
+              }
+            };
+            const add = async (name) => {
+              if (labels.includes(name) || !(await exists(name))) return;
+              await github.rest.issues.addLabels({ owner, repo, issue_number, labels: [name] });
+              labels.push(name);
+            };
+
+            if (action === "opened" || action === "edited") {
+              // Issue forms render each field as "### <label>" and the answer below it.
+              const match = (issue.body ?? "").match(/^### Which part (?:is affected|is this about)\?\s*\n+\s*(.+?)\s*$/m);
+              if (match) {
+                // The words in brackets only explain the option.
+                const area = match[1].replace(/\s*\(.*$/, "").trim().toLowerCase();
+                let wanted = null;
+                if (area === "documentation") {
+                  wanted = "documentation";
+                } else if (area && !["not sure", "other", "_no response_"].includes(area)) {
+                  wanted = `area: ${area}`;
+                }
+                for (const name of [...labels]) {
+                  if (name.startsWith("area: ") && name !== wanted) {
+                    await github.rest.issues.removeLabel({ owner, repo, issue_number, name });
+                    labels.splice(labels.indexOf(name), 1);
+                  }
+                }
+                if (wanted) await add(wanted);
+              }
+            }
+
+            if (action === "opened" && issue.user.login !== owner) {
+              await add("needs triage");
+            }
+
+            // The most specific type label wins.
+            const TYPES = [["bug", "Bug"], ["enhancement", "Feature"], ["documentation", "Task"], ["question", "Task"]];
+            // Only when opened or when a label is added, so a type changed by hand stays.
+            const typeLabel = action === "labeled" ? context.payload.label?.name : null;
+            const found = action === "edited" ? null : typeLabel
+              ? TYPES.find(([label]) => label === typeLabel)
+              : TYPES.find(([label]) => labels.includes(label));
+            if (found && issue.type?.name !== found[1]) {
+              try {
+                await github.rest.issues.update({ owner, repo, issue_number, type: found[1] });
+              } catch (error) {
+                // Issue types may not be available; labels still work.
+                core.warning(`Could not set the issue type: ${error.message}`);
+              }
+            }
+
+  reply:
+    if: >-
+      github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
+      github.event.comment.user.login == github.event.issue.user.login &&
+      contains(github.event.issue.labels.*.name, 'needs more info')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Swap "needs more info" for "needs triage"
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.issue.number;
+            await github.rest.issues.removeLabel({ owner, repo, issue_number, name: "needs more info" });
+            await github.rest.issues.addLabels({ owner, repo, issue_number, labels: ["needs triage"] });
