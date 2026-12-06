@@ -282,17 +282,19 @@ class TrackerPresence:
                     self._async_drop(self._follows.pop(subentry_id))
                     self._manager.async_sources_replaced(subentry_id)
                 continue
-            fresh = follow is None or (follow.entities, follow.addresses) != (
+            if follow is None or (follow.entities, follow.addresses) != (
                 entities,
                 addresses,
-            )
-            if fresh:
+            ):
+                fresh = True
                 if follow is not None:
                     self._async_drop(follow)
                     # The lock was about the old sources (M3f).
                     self._manager.async_sources_replaced(subentry_id)
                 follow = _Follow(entities, addresses, now)
                 self._follows[subentry_id] = follow
+            else:
+                fresh = False
             was_in_window = follow.in_window
             self._async_schedule_window(subentry_id, follow)
             self._async_evaluate(subentry_id, follow)

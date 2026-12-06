@@ -100,6 +100,4 @@ rules:
   inject-websession:
     status: exempt
     comment: The integration makes no web requests.
-  strict-typing:
-    status: todo
-    comment: Strict mypy is not a CI check yet.
+  strict-typing: done

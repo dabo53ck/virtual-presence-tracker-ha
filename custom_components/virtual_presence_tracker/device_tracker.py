@@ -49,7 +49,7 @@ class VirtualTracker(VirtualTrackerEntity, BaseScannerEntity):
     # BaseTrackerEntity categorises trackers as diagnostic. This one is the
     # entity the user assigns to a person and puts on dashboards, and it has no
     # device to be a diagnostic of, so it stays a normal entity.
-    _attr_entity_category = None
+    _attr_entity_category = None  # type: ignore[assignment]
 
     def __init__(self, manager: HouseholdManager, subentry: ConfigSubentry) -> None:
         """Initialise the tracker of one virtual tracker."""

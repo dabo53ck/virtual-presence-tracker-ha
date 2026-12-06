@@ -18,7 +18,7 @@ For questions about how to use it, use
 3. Keep the checks green:
 
    ```bash
-   ruff check . && ruff format --check . && pytest
+   ruff check . && ruff format --check . && mypy && pytest
    ```
 
    CI runs them on every pull request, against the oldest supported and the

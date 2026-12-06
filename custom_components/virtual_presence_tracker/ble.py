@@ -68,7 +68,8 @@ def async_seconds_since_heard(hass: HomeAssistant, address: str) -> float | None
     info = bluetooth.async_last_service_info(hass, address, connectable=False)
     if info is None:
         return None
-    return max(bluetooth.MONOTONIC_TIME() - info.time, 0.0)
+    age: float = bluetooth.MONOTONIC_TIME() - info.time
+    return max(age, 0.0)
 
 
 @callback
@@ -109,6 +110,7 @@ def registry_name(registry: dr.DeviceRegistry, address: str) -> str | None:
         found = registry.async_get_device(connections=connections)
         devices = [found] if found is not None else []
     for device in devices:
-        if name := device.name_by_user or device.name:
+        name: str | None = device.name_by_user or device.name
+        if name:
             return name
     return None
