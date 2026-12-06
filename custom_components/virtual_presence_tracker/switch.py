@@ -18,22 +18,16 @@ from __future__ import annotations
 
 from typing import Any, NoReturn
 
-import voluptuous as vol
-
 from homeassistant.components.switch import SwitchEntity
 from homeassistant.config_entries import ConfigSubentry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
-from homeassistant.helpers import config_validation as cv, entity_platform
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import VirtualPresenceTrackerConfigEntry
 from .const import (
-    ANSWER_NO,
     ANSWER_YES,
-    ATTR_ANSWER,
-    ATTR_ANSWERED_BY,
     ATTR_LEFT_BEHIND_EXPIRES_AT,
     ATTR_LEFT_BEHIND_OPEN,
     ATTR_PROMPT_EXPIRES_AT,
@@ -47,13 +41,6 @@ from .const import (
     CONF_OVERRIDE_DND,
     CONF_RESET_ON_RETURN,
     DOMAIN,
-    PERSON_DOMAIN,
-    SERVICE_ANSWER_LEFT_BEHIND,
-    SERVICE_ANSWER_PROMPT,
-    SERVICE_ANSWER_REMINDER,
-    SERVICE_OPEN_LEFT_BEHIND,
-    SERVICE_OPEN_PROMPT,
-    SERVICE_OPEN_REMINDER,
     SUBENTRY_TYPE_TRACKER,
 )
 from .entity import (
@@ -69,11 +56,6 @@ from .manager import (
 )
 
 PARALLEL_UPDATES = 0
-
-ANSWER_SCHEMA = {
-    vol.Required(ATTR_ANSWER): vol.In([ANSWER_YES, ANSWER_NO]),
-    vol.Optional(ATTR_ANSWERED_BY): cv.entity_domain(PERSON_DOMAIN),
-}
 
 # Why the manual opening was refused, in the words the user reads.
 OPEN_PROMPT_ERRORS = {
@@ -110,27 +92,6 @@ async def async_setup_entry(
             ],
             config_subentry_id=subentry.subentry_id,
         )
-
-    # Registering twice is a no-op, so a reload does not have to care.
-    platform = entity_platform.async_get_current_platform()
-    platform.async_register_entity_service(
-        SERVICE_ANSWER_PROMPT, ANSWER_SCHEMA, "async_answer_prompt"
-    )
-    platform.async_register_entity_service(
-        SERVICE_OPEN_PROMPT, None, "async_open_prompt"
-    )
-    platform.async_register_entity_service(
-        SERVICE_ANSWER_REMINDER, ANSWER_SCHEMA, "async_answer_reminder"
-    )
-    platform.async_register_entity_service(
-        SERVICE_OPEN_REMINDER, None, "async_open_reminder"
-    )
-    platform.async_register_entity_service(
-        SERVICE_ANSWER_LEFT_BEHIND, ANSWER_SCHEMA, "async_answer_left_behind"
-    )
-    platform.async_register_entity_service(
-        SERVICE_OPEN_LEFT_BEHIND, None, "async_open_left_behind"
-    )
 
 
 class VirtualTrackerSwitch(VirtualTrackerEntity, SwitchEntity):

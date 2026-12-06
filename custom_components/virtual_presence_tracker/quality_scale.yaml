@@ -3,9 +3,7 @@
 # the status of every rule.
 rules:
   # Bronze
-  action-setup:
-    status: todo
-    comment: The entity actions are registered when the switch platform is set up, not in async_setup.
+  action-setup: done
   appropriate-polling:
     status: exempt
     comment: Nothing is polled; the integration reacts to state changes.

@@ -13,8 +13,10 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.typing import ConfigType
 
-from .const import CONF_USE_TIME_WINDOWS, NO_RELOAD_KEYS
+from .const import CONF_USE_TIME_WINDOWS, DOMAIN, NO_RELOAD_KEYS
 from .delivery import PromptDelivery
 from .issues import HouseholdIssues
 from .manager import HouseholdManager
@@ -24,7 +26,11 @@ from .migration import (
     async_remove_unused_window_entities,
 )
 from .persons import TrackerPersons
+from .services import async_setup_services
 from .windows import enabled as windows_enabled
+
+# The integration is set up in the UI only.
+CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 PLATFORMS = [
     Platform.DEVICE_TRACKER,
@@ -89,6 +95,12 @@ def _async_reload_fingerprint(entry: ConfigEntry) -> ReloadFingerprint:
             for subentry_id, subentry in entry.subentries.items()
         },
     )
+
+
+async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+    """Register the actions; they do not depend on a config entry."""
+    async_setup_services(hass)
+    return True
 
 
 async def async_setup_entry(
