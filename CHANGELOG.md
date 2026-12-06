@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows
 
 - The actions are registered when Home Assistant starts, not when the entry
   loads. Nothing changes in how you call them.
+- Tests and CI: the types are checked with strict mypy.
 
 ## [v0.2.0] - 2026-12-06
 

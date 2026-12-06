@@ -7,9 +7,16 @@ ID, so its name is free to change at any time.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import voluptuous as vol
+# Home Assistant 2026.12 replaced voluptuous with probatio and maps
+# "import voluptuous" to it at runtime, so this import works on every
+# supported version. The type checker runs against the latest Home Assistant
+# and has to see the types that version expects.
+if TYPE_CHECKING:
+    import probatio as vol
+else:
+    import voluptuous as vol
 
 from homeassistant.components.event import ATTR_EVENT_TYPES
 from homeassistant.config_entries import (

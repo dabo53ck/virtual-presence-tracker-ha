@@ -27,6 +27,13 @@ combine-as-imports = true
 split-on-trailing-comma = false
 known-first-party = ["homeassistant", "custom_components.virtual_presence_tracker"]
 
+[tool.mypy]
+# A CI check (validate.yml), run against the latest Home Assistant.
+python_version = "3.14"
+strict = true
+files = ["custom_components/virtual_presence_tracker"]
+warn_unreachable = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
