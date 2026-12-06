@@ -1,0 +1,107 @@
+# Where this integration stands against the Home Assistant Integration Quality
+# Scale. Home Assistant does not check custom integrations; this file records
+# the status of every rule.
+rules:
+  # Bronze
+  action-setup:
+    status: todo
+    comment: The entity actions are registered when the switch platform is set up, not in async_setup.
+  appropriate-polling:
+    status: exempt
+    comment: Nothing is polled; the integration reacts to state changes.
+  brands: done
+  common-modules:
+    status: done
+    comment: The entities share entity.py. There is no coordinator because nothing is fetched.
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency:
+    status: exempt
+    comment: The integration has no dependencies.
+  docs-actions: done
+  docs-conditions:
+    status: exempt
+    comment: The integration has no conditions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: The integration has no triggers.
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name:
+    status: done
+    comment: The device tracker carries its full name, because a tracker entity never has a device.
+  runtime-data: done
+  test-before-configure:
+    status: exempt
+    comment: There is no device or service to connect to.
+  test-before-setup:
+    status: exempt
+    comment: There is no device or service to connect to.
+  unique-config-entry:
+    status: done
+    comment: The manifest allows a single config entry.
+
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable:
+    status: exempt
+    comment: There is no device or service that could be unreachable.
+  integration-owner: done
+  log-when-unavailable:
+    status: exempt
+    comment: There is no device or service that could be unreachable.
+  parallel-updates: done
+  reauthentication-flow:
+    status: exempt
+    comment: The integration uses no credentials.
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: A virtual tracker is created by the user; there is nothing to discover.
+  discovery-update-info:
+    status: exempt
+    comment: A virtual tracker is created by the user; there is nothing to discover.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices:
+    status: exempt
+    comment: The integration supports no hardware of its own.
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices: done
+  entity-category: done
+  entity-device-class:
+    status: exempt
+    comment: No device class describes the household sensor or the switches.
+  entity-disabled-by-default:
+    status: exempt
+    comment: No entity is noisy or rarely used.
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues: done
+  stale-devices: done
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: The integration has no dependencies.
+  inject-websession:
+    status: exempt
+    comment: The integration makes no web requests.
+  strict-typing:
+    status: todo
+    comment: Strict mypy is not a CI check yet.

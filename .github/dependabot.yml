@@ -19,4 +19,6 @@ updates:
     # HA version is deliberately unpinned here; the floor is tested in CI.
     ignore:
       - dependency-name: homeassistant
+      # Released with every Home Assistant version and pins it exactly.
+      - dependency-name: pytest-homeassistant
     open-pull-requests-limit: 5
