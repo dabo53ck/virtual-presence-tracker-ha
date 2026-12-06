@@ -8,6 +8,12 @@ from custom_components.virtual_presence_tracker import VirtualPresenceTrackerDat
 from custom_components.virtual_presence_tracker.const import (
     CONF_PERSONS,
     DOMAIN,
+    SERVICE_ANSWER_LEFT_BEHIND,
+    SERVICE_ANSWER_PROMPT,
+    SERVICE_ANSWER_REMINDER,
+    SERVICE_OPEN_LEFT_BEHIND,
+    SERVICE_OPEN_PROMPT,
+    SERVICE_OPEN_REMINDER,
     STORAGE_KEY_PREFIX,
     SUBENTRY_TYPE_TRACKER,
 )
@@ -15,6 +21,7 @@ from custom_components.virtual_presence_tracker.manager import HouseholdManager
 from homeassistant.config_entries import ConfigEntryState, ConfigSubentry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.setup import async_setup_component
 
 from .ha_testing import MockConfigEntry
 
@@ -155,3 +162,22 @@ async def test_removing_a_tracker_prunes_its_state(
     await hass.async_block_till_done()
 
     assert hass_storage[STORE_KEY]["data"]["trackers"] == {}
+
+
+async def test_the_actions_exist_without_a_config_entry(hass: HomeAssistant) -> None:
+    """The actions are registered with the integration, not with an entry.
+
+    An automation that calls one of them is then validated at startup even
+    when the config entry is not loaded yet or fails to load.
+    """
+    assert await async_setup_component(hass, DOMAIN, {})
+
+    for action in (
+        SERVICE_ANSWER_PROMPT,
+        SERVICE_OPEN_PROMPT,
+        SERVICE_ANSWER_REMINDER,
+        SERVICE_OPEN_REMINDER,
+        SERVICE_ANSWER_LEFT_BEHIND,
+        SERVICE_OPEN_LEFT_BEHIND,
+    ):
+        assert hass.services.has_service(DOMAIN, action)
