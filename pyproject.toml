@@ -1,6 +1,6 @@
 [project]
 name = "virtual-presence-tracker"
-version = "0.1.0"
+version = "0.2.0"
 description = "Presence for household members without a phone, with prompts, auto-reset and an 'only virtual trackers home' sensor."
 readme = "README.md"
 requires-python = ">=3.14"

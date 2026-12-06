@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-06
+
 ### Added
 
 - **Time windows for presence sources.** For somebody who only comes at set
