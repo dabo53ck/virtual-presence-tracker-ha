@@ -40,6 +40,18 @@ jobs:
           python-version: ${{ matrix.python }}
       # Never install both test packages: their fixtures overlap.
       - run: pip install "${{ matrix.ha_constraint }}" "${{ matrix.test_package }}" pytest-cov
+      # The test package patches habluetooth.util.recover_adapter in every
+      # test, and habluetooth 10 no longer has it. pip takes the newest
+      # habluetooth, so install the version Home Assistant pins for its
+      # Bluetooth integration instead.
+      - run: |
+          pip install "$(python - <<'EOF'
+          import importlib.util, json, pathlib
+          root = pathlib.Path(importlib.util.find_spec("homeassistant").submodule_search_locations[0])
+          reqs = json.loads((root / "components/bluetooth/manifest.json").read_text())["requirements"]
+          print(next(r for r in reqs if r.startswith("habluetooth==")))
+          EOF
+          )"
       # Fails below the coverage floor in pyproject.toml (fail_under).
       - run: pytest --cov --cov-report=term-missing
 
